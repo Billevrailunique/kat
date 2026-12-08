@@ -1,0 +1,23 @@
+Étape 1 — Gestion des erreurs
+
+Comprendre Result, ? et les erreurs récupérables.
+
+Étape 2 — Manipulation des chemins
+
+Comprendre Path et PathBuf.
+
+Étape 3 — Refactorisation
+
+Supprimer les répétitions et mieux répartir les responsabilités.
+
+Étape 4 — Arguments
+
+Séparer l'analyse des options du traitement des fichiers.
+
+Étape 5 — Lecture des fichiers
+
+Gérer les fichiers binaires et les flux d'octets.
+
+Étape 6 — Cas particuliers
+
+Liens symboliques, permissions, dossiers profonds et fichiers cachés.
