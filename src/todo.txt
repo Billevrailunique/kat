@@ -10,14 +10,22 @@ Comprendre Path et PathBuf.
 
 Supprimer les répétitions et mieux répartir les responsabilités.
 
+Étape 3.5 — stdout et stderr
+
+Envoyer les msg d'erreur sur la sortie d'erreur standart
+
 Étape 4 — Arguments
 
 Séparer l'analyse des options du traitement des fichiers.
 
 Étape 5 — Lecture des fichiers
 
-Gérer les fichiers binaires et les flux d'octets.
+Gérer les fichiers binaires et les flux d'octets. (fichier non UTF-8).
 
 Étape 6 — Cas particuliers
 
 Liens symboliques, permissions, dossiers profonds et fichiers cachés.
+
+Étape 7 — Documentation
+
+Utiliser /// avant chaque fonction pour rendre '''$ cargo doc --open ''' clair
