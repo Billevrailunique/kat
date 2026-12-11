@@ -46,10 +46,17 @@ fn cat_rep(rep : &Path, ignore_hidden : bool){
     }
 }
 
-pub fn kat(path : &Path, is_dir : bool, ignore_hidden : bool){
-    if is_dir {
-        cat_rep(path, ignore_hidden);
+pub fn kat(arg : String, ignore_hidden : bool){
+    
+    let path = Path::new(&arg);
+
+    if let Some(mt) = error_handler::continue_on_error(fs::metadata(&path)) {
+        if mt.is_dir() {
+            cat_rep(path, ignore_hidden);
+        }  else {
+            cat_file(path, ignore_hidden);
+        }
     } else {
-        cat_file(path, ignore_hidden);
+        return;
     }
 }
