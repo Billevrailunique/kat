@@ -30,6 +30,7 @@ fn msg(err : Error) -> &'static [u8] {
         ErrorKind::NotFound => b"file not found\n",
         ErrorKind::NotADirectory => b"file is not a directory\n",
         ErrorKind::PermissionDenied => b"not enough permission on the file\n",
+        ErrorKind::InvalidData => b"non UTF-8 file are not handle yet",
         _ => panic!("erreur non géré : {err}"),
     }
 }
