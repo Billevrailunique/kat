@@ -7,20 +7,25 @@ use std::io::Write;
 use std::fs::File;
 use std::io::Read;
 
-fn cat_file(file : &Path, _ignore_hidden : bool){
-    // if ignore_hidden {
-    //     let mut s : Vec<&str> = file.split("/").collect();
-    //     if s.pop().unwrap_or("").starts_with(".") {
-    //         return;
-    //     }
-    // }
+fn cat_file(file : &Path, ignore_hidden : bool){
+    
+    if ignore_hidden {
+        if let Some(filename) = file.file_name(){
+            if filename.to_str().expect("invalid input").starts_with(".") {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
 
     if let Some(f) = error_handler::continue_on_error(File::open(file)) {
         let mut reader = io::BufReader::new(f);
         let mut buf : Vec<u8> = Vec::new();
         if let Some(n) = error_handler::continue_on_error(reader.read_to_end(&mut buf)) {
+            println!("--------- {} ---------", file.display());
             if let Some(m) = error_handler::continue_on_error(io::stdout().write(buf.as_mut())) {
-                assert!(n==m);
+                assert!(n==m); // TEMP - dans le future, écrire tout ce qu'on peut lire
             } else {
                 return;
             }
@@ -63,12 +68,15 @@ fn cat_rep(rep : &Path, ignore_hidden : bool){
 pub fn kat(arg : String, ignore_hidden : bool){
     
     let path = Path::new(&arg);
-
-    if let Some(mt) = error_handler::continue_on_error(fs::metadata(&path)) {
-        if mt.is_dir() {
-            cat_rep(path, ignore_hidden);
-        }  else {
-            cat_file(path, ignore_hidden);
+    if let Some(real_path) = error_handler::continue_on_error(path.canonicalize()) {
+        if let Some(mt) = error_handler::continue_on_error(fs::metadata(&real_path)) {
+            if mt.is_dir() {
+                cat_rep(&real_path, ignore_hidden);
+            }  else {
+                cat_file(&real_path, ignore_hidden);
+            }
+        } else {
+            return;
         }
     } else {
         return;

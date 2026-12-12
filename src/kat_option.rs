@@ -1,6 +1,6 @@
 pub struct KatOption(u8);
 
-const HID : u8 = 0<<1;
+const HID : u8 = 1<<0;
 
 impl KatOption {
     pub fn new()-> Self{
@@ -12,6 +12,6 @@ impl KatOption {
     }
 
     pub fn is_ignore_hidden(&self)-> bool{
-        self.0 ^ HID != 0
+        self.0 & HID != 0
     }
 }

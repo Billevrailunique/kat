@@ -1,3 +1,5 @@
+#![feature(io_error_more)]
+
 mod error_handler;
 mod gato;
 mod kat_option;
