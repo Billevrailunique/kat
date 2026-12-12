@@ -2,6 +2,10 @@ use crate::error_handler;
 
 use std::path::Path;
 use std::fs;
+use std::io;
+use std::io::Write;
+use std::fs::File;
+use std::io::Read;
 
 fn cat_file(file : &Path, _ignore_hidden : bool){
     // if ignore_hidden {
@@ -10,9 +14,19 @@ fn cat_file(file : &Path, _ignore_hidden : bool){
     //         return;
     //     }
     // }
-    if let Some(s) = error_handler::continue_on_error(fs::read_to_string(file)) {
-        println!("---------- {} ----------", file.display());
-        print!("{s}");
+
+    if let Some(f) = error_handler::continue_on_error(File::open(file)) {
+        let mut reader = io::BufReader::new(f);
+        let mut buf : Vec<u8> = Vec::new();
+        if let Some(n) = error_handler::continue_on_error(reader.read_to_end(&mut buf)) {
+            if let Some(m) = error_handler::continue_on_error(io::stdout().write(buf.as_mut())) {
+                assert!(n==m);
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
     } else {
         return;
     }
