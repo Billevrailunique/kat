@@ -22,7 +22,7 @@ Séparer l'analyse des options du traitement des fichiers.
 
 Gérer les fichiers binaires et les flux d'octets. (fichier non UTF-8).
 
-Étape 6 — Cas particuliers
+Étape 6 — Cas particuliers 
 
 Liens symboliques, permissions, dossiers profonds et fichiers cachés.
 
