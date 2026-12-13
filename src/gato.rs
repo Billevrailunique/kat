@@ -39,13 +39,15 @@ fn cat_file(file : &Path, ignore_hidden : bool){
 
 fn cat_rep(rep : &Path, ignore_hidden : bool){
 
-    // if ignore_hidden {
-    //     let mut s : Vec<&str> = rep.split('/').collect();
-    //     let s1 = s.pop().unwrap_or("");
-    //     if s1.starts_with(".") && s1 != "." {
-    //         return;
-    //     }
-    // }
+    if ignore_hidden {
+        if let Some(filename) = rep.file_name(){
+            if filename.to_str().expect("invalid input").starts_with(".") {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
 
     if let Some(it) = error_handler::continue_on_error(fs::read_dir(rep)) {
         for entry_res in it {
